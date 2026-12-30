@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minhas obras</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400..700&display=swap">
+<link rel="stylesheet" href="painel.css">
+</head>
+<body>
+<main class="porta" id="porta">
+  <h1>Minhas obras</h1>
+  <p id="portaTexto" role="status">Abrindo…</p>
+  <button type="button" class="botao cheio" id="entrar" hidden>Entrar com o Google</button>
+  <button type="button" class="botao" id="trocar" hidden>Usar outra conta</button>
+</main>
+
+<div class="mesa" id="mesa" hidden>
+  <header>
+    <h1>Minhas obras</h1>
+    <a href="./?abertura=0#quadros" target="thassio-site">Ver no site</a>
+    <button type="button" id="sair">Sair</button>
+  </header>
+  <p class="teste" id="teste" hidden>Modo de teste: tudo fica só neste navegador.</p>
+
+  <section class="lista" aria-label="Obras">
+    <button type="button" class="botao cheio" id="nova">Adicionar obra</button>
+    <div class="vazia" id="vazia" hidden>
+      <p>Nenhuma obra aqui ainda. O site está mostrando os quadros de antes.</p>
+      <button type="button" class="botao" id="trazer">Trazer os quadros de antes</button>
+    </div>
+    <ol id="obras"></ol>
+  </section>
+
+  <form class="ficha" id="ficha" novalidate hidden>
+    <div class="ficha-topo"><h2 id="fichaTitulo">Nova obra</h2><button type="button" id="voltar">Fechar</button></div>
+
+    <div class="previa" id="previa">
+      <div class="moldura" id="moldura">
+        <canvas id="grande"></canvas>
+        <svg id="contorno" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" hidden><polygon/></svg>
+        <div id="cantos" hidden></div>
+        <canvas id="lupa" width="300" height="300" aria-hidden="true" hidden></canvas>
+      </div>
+      <label class="escolher" id="escolher"><b>Escolher foto do quadro</b><span>De frente e com boa luz</span><input type="file" id="arqTela" accept="image/*"></label>
+    </div>
+    <div class="fotos" id="fotos" hidden>
+      <div class="tiras" id="tiras"></div>
+      <div class="acoes">
+        <button type="button" class="botao" id="recortar">Recortar o quadro</button>
+        <button type="button" class="botao" id="tirarFoto">Tirar esta foto</button>
+        <label class="botao" id="maisDetalhe">Foto de detalhe<input type="file" id="arqDetalhe" accept="image/*"></label>
+        <label class="botao" id="maisTela">Outra tela do conjunto<input type="file" id="arqMais" accept="image/*"></label>
+      </div>
+      <div class="cores" id="cores" role="group" aria-label="Cor do fundo no site"></div>
+    </div>
+
+    <div class="campos">
+      <label class="todo">Nome<input name="nome" maxlength="80" autocomplete="off"></label>
+      <label>Altura (cm)<input name="alt" inputmode="decimal" autocomplete="off"></label>
+      <label>Largura (cm)<input name="larg" inputmode="decimal" autocomplete="off"></label>
+      <label>Preço (R$)<input name="preco" inputmode="decimal" autocomplete="off" placeholder="Sob consulta"></label>
+      <label>Ano<input name="ano" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+      <label class="todo">Técnica<input name="tecnica" maxlength="80" list="tecnicas" autocomplete="off"></label>
+      <datalist id="tecnicas"><option>Acrílica sobre tela</option><option>Óleo sobre tela</option><option>Técnica mista sobre tela</option><option>Spray e acrílica sobre tela</option><option>Aquarela sobre papel</option></datalist>
+      <label class="todo">Descrição<textarea name="desc" rows="3" maxlength="300" placeholder="O que aparece na obra, a ideia por trás dela"></textarea></label>
+      <label class="marca"><input type="checkbox" name="unica">Peça única</label>
+      <label class="marca"><input type="checkbox" name="moldura">Com moldura</label>
+      <label class="todo">Situação<select name="situacao"></select></label>
+    </div>
+    <p class="mensagem" id="mensagem"></p>
+
+    <div class="rodape">
+      <p id="aviso" role="status"></p>
+      <button type="button" class="botao" id="apagar" hidden>Apagar</button>
+      <button type="submit" class="botao cheio" id="salvar">Salvar</button>
+    </div>
+  </form>
+</div>
+
+<script src="dados.js"></script>
+<script src="obras.js"></script>
+<script src="fotos.js"></script>
+<script type="module" src="painel.js"></script>
+</body>
+</html>

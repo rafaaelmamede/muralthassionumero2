@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thassio Leal, pintor e tatuador em Teresina</title>
+<meta name="description" content="Quadros em acrílica sobre tela, pintados em Teresina. Veja um quadro na sua parede e compre pelo WhatsApp. Também faço tatuagens.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400..700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<script>
+/* Abertura: uma vez por visita; não aparece em link direto para uma seção nem para quem pede menos movimento */
+(() => {
+  const pedido = new URLSearchParams(location.search).get('abertura'), raiz = document.documentElement;
+  let vista = false;
+  try { vista = !!sessionStorage.getItem('thassio:abertura'); sessionStorage.setItem('thassio:abertura', '1'); } catch {}
+  if (pedido === '0' || (pedido !== '1' && (vista || location.hash.length > 1 || matchMedia('(prefers-reduced-motion:reduce)').matches))) return;
+  raiz.classList.add('abrindo');
+  setTimeout(() => raiz.classList.remove('abrindo'), 8000); // se algo falhar, o site aparece assim mesmo
+})();
+</script>
+</head>
+<body>
+<a class="pular" href="#parede">Pular a vitrine</a>
+
+<header class="topo" id="topo">
+  <h1><a href="#quadros">Thassio Leal</a></h1>
+  <nav aria-label="Seções">
+    <a href="#parede">Na sua parede</a>
+    <a href="#artista">O artista</a>
+    <a href="#tatuagens">Tatuagens</a>
+  </nav>
+</header>
+
+<main>
+  <!-- vitrine.js monta aqui um quadro por vez; até o banco responder, fica o nome dele -->
+  <section class="vitrine" id="quadros" aria-label="Quadros"><p class="nome espera" aria-hidden="true">Thassio Leal</p></section>
+
+  <section class="parede" id="parede">
+    <div class="parede-topo">
+      <h2>Na sua parede</h2>
+      <p>Escolha um ambiente ou use uma foto da sua sala e arraste o quadro até o lugar. A foto não sai do seu aparelho.</p>
+    </div>
+    <div class="sala">
+      <canvas id="cena" tabindex="0" role="img" aria-label="Quadro na parede. Use as setas do teclado para mover."></canvas>
+    </div>
+    <div class="controles">
+      <div class="ambientes" id="ajusteAmbiente" role="group" aria-label="Ambiente"></div>
+      <div class="fileira" id="fileira">
+        <button type="button" class="seta" aria-label="Quadros anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="escolha" id="escolhaParede" role="group" aria-label="Quadro na parede"></div>
+        <button type="button" class="seta" aria-label="Mais quadros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="ajuste" id="ajusteCor" role="group" aria-label="Cor da parede"></div>
+      <label class="ajuste" id="ajusteLargura" hidden>
+        <span>Largura da parede na foto: <output id="larguraValor">3 m</output></span>
+        <input type="range" id="largura" min="1.5" max="7" step="0.1" value="3">
+      </label>
+      <div class="acoes">
+        <label class="botao cheio">Usar foto da minha sala<input type="file" id="foto" accept="image/*"></label>
+        <button type="button" class="botao" id="salvar">Salvar imagem</button>
+        <button type="button" class="botao" id="tirar" hidden>Tirar a foto</button>
+      </div>
+      <p class="aviso" id="avisoParede" role="status"></p>
+    </div>
+  </section>
+
+  <section class="artista" id="artista">
+    <img class="retrato" src="fotos/artista.jpg" width="720" height="765" loading="lazy" alt="Thassio Leal sentado abaixo do quadro Primavera">
+    <div>
+      <h2>O artista</h2>
+      <p>Pinto em acrílica sobre tela desde 2026 e sou tatuador em Teresina.</p>
+      <p>O quadro da foto é Primavera. Ele fica no salão do Orelha Bar e Cozinha.</p>
+      <img src="fotos/pintando.jpg" width="660" height="880" loading="lazy" alt="Thassio de costas, pintando o quadro Bravio no cavalete">
+    </div>
+  </section>
+
+  <section class="tatuagens faixa" id="tatuagens">
+    <div class="tatu-topo">
+      <h2>Tatuagens</h2>
+      <a class="botao" data-zap="Oi, Thassio! Vim pelo site e quero fazer uma tatuagem.">Quero tatuar</a>
+    </div>
+    <div class="grade" id="grade"></div>
+    <button type="button" class="botao ver-todas" id="verTodas">Ver todas</button>
+  </section>
+</main>
+
+<footer class="fim" id="contato">
+  <div class="duas" id="duas">
+    <div class="tinta-azul" id="tintaAzul"></div>
+    <a class="metade de-quadro" data-zap="Oi, Thassio! Vim pelo site e quero um quadro.">
+      <strong>Quero um<br>quadro</strong>
+      <span class="leque" aria-hidden="true"><img src="fotos/minerva-m.jpg" alt="" loading="lazy"><img src="fotos/nebula-m.jpg" alt="" loading="lazy"><img src="fotos/bravio-m.jpg" alt="" loading="lazy"></span>
+    </a>
+    <a class="metade de-tatu" data-zap="Oi, Thassio! Vim pelo site e quero fazer uma tatuagem.">
+      <strong>Quero uma<br>tatuagem</strong>
+      <span class="leque" aria-hidden="true"><img src="fotos/tatu-rosa-m.jpg" alt="" loading="lazy"><img src="fotos/tatu-mascara-m.jpg" alt="" loading="lazy"><img src="fotos/tatu-sereia-m.jpg" alt="" loading="lazy"></span>
+    </a>
+  </div>
+  <p><a href="#topo">Thassio Leal</a><a href="https://www.instagram.com/thassioleall/" target="_blank" rel="noopener">@thassioleall</a></p>
+</footer>
+
+<dialog id="ficha" aria-labelledby="fichaNome">
+  <div class="ficha-fundo" id="fichaFundo"></div>
+  <div class="cartao">
+    <div class="ficha-foto" id="fichaFoto"></div>
+    <div class="folha" id="folha">
+      <div class="detalhes" id="fichaDetalhes" role="group" aria-label="Fotos da obra" hidden></div>
+      <h2 id="fichaNome"></h2>
+      <p class="desc" id="fichaDesc"></p>
+      <p class="preco" id="fichaPreco"></p>
+      <dl class="dados" id="fichaDados"></dl>
+      <div class="acoes"><a class="botao cheio" id="fichaZap" target="_blank" rel="noopener"></a></div>
+    </div>
+  </div>
+  <button type="button" class="ficha-fechar" id="fichaFechar" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+</dialog>
+
+<dialog id="todos" aria-labelledby="todosTitulo">
+  <button type="button" class="ficha-fechar" id="todosFechar" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="muro">
+    <h2 id="todosTitulo">Quadros</h2>
+    <div class="todos-grade" id="todosGrade"></div>
+  </div>
+  <div class="piso" aria-hidden="true"></div>
+</dialog>
+
+<dialog id="janela" aria-label="Foto ampliada">
+  <div class="janela-fundo" id="janelaFundo"></div><div id="janelaPalco"></div>
+  <button type="button" class="botao cheio" id="fechar">Fechar</button>
+  <div class="passa"><button type="button" class="botao cheio" id="anterior">Anterior</button><button type="button" class="botao cheio" id="proxima">Próxima</button></div>
+</dialog>
+
+<script src="dados.js"></script>
+<script src="obras.js"></script>
+<script>
+/* o nome e a cor do primeiro quadro entram antes de o resto carregar */
+Obras.adianta(o => {
+  const q = document.getElementById('quadros'), n = q.querySelector('.espera'); if (!n) return;
+  n.style.color = o.corTexto; const topo = document.getElementById('topo'); topo.style.setProperty('--texto', o.corTexto); topo.style.setProperty('--sobre', o.corTexto === '#ffffff' ? '#14061e' : '#ffffff');
+  q.style.background = `radial-gradient(circle at 50% 46%,color-mix(in srgb,${o.cor} 78%,#fff),${o.cor} 62%)`;
+  const ajusta = () => { if (n.isConnected) Obras.titulo(n, o, q.clientWidth, q.clientHeight); };
+  ajusta(); document.fonts?.ready.then(ajusta);
+});
+</script>
+<script src="pincel.js"></script>
+<script src="app.js"></script>
+<script src="passagem.js"></script>
+<script src="ficha.js"></script>
+<script src="todos.js"></script>
+<script src="vitrine.js"></script>
+<script src="parede.js"></script>
+<script src="abertura.js"></script>
+</body>
+</html>
