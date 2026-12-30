@@ -22,7 +22,7 @@ window.Parede = (() => {
 
   /* centro (cx, cy) e inclinação: na sala, x' = a·u e y' = b·u + v; numa foto, sem inclinação */
   function caixa(W, H) {
-    const m = W / larguraCena(), h = quadro.alt / 100 * m, ims = quadro.telas.map(carrega), vao = ims.length > 1 ? .06 * h : 0; // o mesmo vão do quadro da vitrine
+    const m = W / larguraCena(), h = alturaDe(quadro) / 100 * m, ims = quadro.telas.map(carrega), vao = ims.length > 1 ? .06 * h : 0; // o mesmo vão do quadro da vitrine
     const ls = ims.map(i => i.naturalWidth ? h * i.naturalWidth / i.naturalHeight : 0), w = ls.reduce((a, b) => a + b, 0) + vao * (ims.length - 1);
     let cx = px * W, a = 1, b = 0; const cy = py * H;
     if (!reto()) {
@@ -70,6 +70,7 @@ window.Parede = (() => {
       c.fillStyle = "#8d8279"; c.fillRect(u, -b.h / 2, b.ls[i], b.h); c.restore(); c.fillStyle = 'rgb(20 6 30/.3)';
       for (let k = 0; k < fundura; k += .5) { poe(k); c.drawImage(leve(im), u, -b.h / 2, b.ls[i], b.h); c.fillRect(u, -b.h / 2, b.ls[i], b.h); } // borda pintada, como na vitrine
       poe(fundura); c.drawImage(im, u, -b.h / 2, b.ls[i], b.h); u += b.ls[i] + b.vao;
+      if (i === b.ims.length - 1 && quadro.situacao === 'vendido') etiqueta(u - b.vao, -b.h / 2, Math.min(b.w, b.h), d);
     });
     c.setTransform(base);
     if (casa()) {
@@ -77,6 +78,14 @@ window.Parede = (() => {
       if (!vaga || typeof escala === 'number') { let x = b.cx - b.w / 2; c.save(); c.beginPath(); b.ls.forEach(l => { c.rect(x, b.cy - b.h / 2, l, b.h); x += l + b.vao; }); c.clip(); c.globalCompositeOperation = 'multiply'; naCasa(P.luz, W, H, b.m); c.restore(); }
       naCasa(P.frente, W, H, b.m);
     } else if (!sala) ambiente('frente', W, H, b.m);
+  }
+  /* etiqueta VENDIDO, no mesmo lugar e tamanho da que vem pendurada no quadro da vitrine (vitrine.js); e: menor lado do quadro */
+  function etiqueta(direita, topo, e, d) {
+    c.save(); c.translate(direita - e * .235, topo); c.scale(e / 1000, e / 1000);
+    c.save(); c.shadowColor = 'rgb(20 6 30/.4)'; c.shadowBlur = .02 * e * d; c.shadowOffsetX = .005 * e * d; c.shadowOffsetY = .01 * e * d;
+    c.fillStyle = '#c8102e'; c.beginPath(); [[32, 90], [118, 90], [150, 122], [150, 430], [0, 430], [0, 122]].forEach(p => c.lineTo(...p)); c.closePath(); c.fill(); c.restore();
+    c.fillStyle = '#7d0a1c'; c.beginPath(); c.arc(75, 114, 9, 0, 7); c.fill(); c.strokeStyle = '#d3142f'; c.lineWidth = 9; c.beginPath(); c.moveTo(75, 0); c.lineTo(75, 114); c.stroke();
+    c.translate(75, 276); c.rotate(Math.PI / 2); c.fillStyle = '#fff'; c.font = '700 64px "Radio Canada Big",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.scale(260 / c.measureText('VENDIDO').width, 1); c.fillText('VENDIDO', 0, 4); c.restore();
   }
   const leves = new WeakMap(); // cópia pequena, só para pintar a lateral sem pesar
   function leve(im) { let k = leves.get(im); if (!k) { k = document.createElement('canvas'); k.height = 300; k.width = Math.max(1, Math.round(300 * im.naturalWidth / im.naturalHeight)); k.getContext('2d').drawImage(im, 0, 0, k.width, k.height); leves.set(im, k); } return k; }
@@ -92,14 +101,14 @@ window.Parede = (() => {
   function centraliza() {
     if (!quadro) return;
     if (sala) { px = .5; py = .4; }
-    else if (casa()) { const H = cv.clientHeight, m = cv.clientWidth / larguraCena(), alt = quadro.alt / 100 * m; px = .5; py = Math.max(alt / 2 + .03 * m, H - (amb.topo + .16) * m - alt / 2) / H; }
-    else { const W = cv.clientWidth, H = cv.clientHeight, m = W / larguraCena(), k = m / SALA.m, alt = quadro.alt / 100; px = .5 + (SALA.meioSofa - centro()) * k / W; py = Math.max(alt * m / 2 + .16 * m, H - (SALA.h - SALA.topoSofa) * k - .1 * m - alt * m / 2) / H; }
+    else if (casa()) { const H = cv.clientHeight, m = cv.clientWidth / larguraCena(), alt = alturaDe(quadro) / 100 * m; px = .5; py = Math.max(alt / 2 + .03 * m, H - (amb.topo + .16) * m - alt / 2) / H; }
+    else { const W = cv.clientWidth, H = cv.clientHeight, m = W / larguraCena(), k = m / SALA.m, alt = alturaDe(quadro) / 100; px = .5 + (SALA.meioSofa - centro()) * k / W; py = Math.max(alt * m / 2 + .16 * m, H - (SALA.h - SALA.topoSofa) * k - .1 * m - alt * m / 2) / H; }
     desenha();
   }
   function escolhe(id) {
     quadro = lista.find(q => q.id === id) || quadro; if (!quadro) return;
     [...$('#escolhaParede').children].forEach((b, i) => b.setAttribute('aria-pressed', lista[i] === quadro));
-    mostraNaFileira();
+    mostraNaFileira(); recado();
     cv.setAttribute('aria-label', `Quadro ${quadro.nome} na parede. Use as setas do teclado para mover.`);
     sala ? desenha() : centraliza();
   }
@@ -146,7 +155,8 @@ window.Parede = (() => {
   cv.addEventListener('keydown', e => { const d = { ArrowLeft: [-.02, 0], ArrowRight: [.02, 0], ArrowUp: [0, -.02], ArrowDown: [0, .02] }[e.key]; if (d) { e.preventDefault(); move(px + d[0], py + d[1]); } });
 
   const aviso = t => $('#avisoParede').textContent = t;
-  function modo() { $('#ajusteLargura').hidden = !sala; $('#ajusteCor').hidden = !!sala; $('#tirar').hidden = !sala; aviso(sala ? 'Ajuste a largura da parede para o quadro ficar perto do tamanho real.' : amb.aviso); [...$('#ajusteAmbiente').children].forEach((b, i) => b.setAttribute('aria-pressed', !sala && AMBIENTES[i] === amb)); }
+  function recado() { aviso((sala ? 'Ajuste a largura da parede para o quadro ficar perto do tamanho real.' : amb.aviso) + (quadro && !quadro.alt ? ' Este quadro está sem medida: o tamanho é só uma ideia.' : '')); }
+  function modo() { $('#ajusteLargura').hidden = !sala; $('#ajusteCor').hidden = !!sala; $('#tirar').hidden = !sala; recado(); [...$('#ajusteAmbiente').children].forEach((b, i) => b.setAttribute('aria-pressed', !sala && AMBIENTES[i] === amb)); }
   $('#foto').addEventListener('change', e => {
     const arq = e.target.files[0]; e.target.value = ''; if (!arq) return;
     const im = new Image(), u = URL.createObjectURL(arq);

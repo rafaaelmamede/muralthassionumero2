@@ -28,15 +28,15 @@ function etiquetaVendido() {
   const s = document.createElement('span'); s.className = 'etiqueta'; s.setAttribute('aria-hidden', 'true');
   s.innerHTML = `<svg viewBox="0 0 150 430"><path d="M32 90H118L150 122V430H0V122Z" fill="#c8102e"/><circle cx="75" cy="114" r="9" fill="#7d0a1c"/><path d="M75 0V114" stroke="#d3142f" stroke-width="9"/><text transform="translate(75 276) rotate(90)" text-anchor="middle" dominant-baseline="central" textLength="260" lengthAdjust="spacingAndGlyphs" font-size="64" font-weight="700" fill="#fff">VENDIDO</text></svg>`; return s;
 }
-const naParede = o => o.alt && o.situacao !== 'vendido';
+const alturaDe = o => o.alt || 90; // em cm; obra sem medida cadastrada entra com 90
 /* chamada quando a lista chega; pode ser chamada de novo se o banco responder tarde */
 function montaObras(lista) {
   const aberta = $('dialog[open]'); if (aberta) return aberta.addEventListener('close', () => montaObras(lista), { once: true }); // não troca a vitrine por baixo de um card
   const muitas = /^(127\.0\.0\.1|localhost)\/|\/muralthassionumero2\//.test(location.hostname + location.pathname) && +new URLSearchParams(location.search).get('muitas'); // ?muitas=30, só no computador e na prévia muralthassionumero2: repete as obras para ver o site cheio
   if (muitas && lista.length) lista = Array.from({ length: muitas }, (_, i) => ({ ...lista[i % lista.length], id: 'repetida-' + i }));
   obras = lista; Vitrine.monta(lista);
-  const vazia = !obras.some(naParede); $('#parede').hidden = vazia; $('.topo nav a[href="#parede"]').hidden = vazia;
-  Parede.inicia(obras.filter(naParede));
+  const vazia = !obras.length; $('#parede').hidden = vazia; $('.topo nav a[href="#parede"]').hidden = vazia;
+  Parede.inicia(obras);
 }
 
 /* Tatuagens */

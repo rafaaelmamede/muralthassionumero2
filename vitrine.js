@@ -82,7 +82,7 @@ function monta(lista) {
     atual = e.detail.indice; const o = lista[atual]; ultimo = o.id; [...minis.children].forEach((b, i) => { b.setAttribute('aria-pressed', i === atual); b.hidden = !Todos.noGrupo(i, atual, lista.length); });
     const m = minis.children[atual]; minis.scrollTo({ left: m.offsetLeft - minis.clientWidth / 2, top: m.offsetTop - minis.clientHeight / 2, behavior: parado ? 'auto' : 'smooth' });
     S.style.setProperty('--texto', o.corTexto); S.style.setProperty('--sobre', o.corTexto === '#ffffff' ? '#14061e' : '#ffffff'); topo.style.setProperty('--texto', o.corTexto); topo.style.setProperty('--sobre', o.corTexto === '#ffffff' ? '#14061e' : '#ffffff'); $('meta[name=theme-color]').content = o.cor;
-    if (naParede(o)) Parede.escolhe(o.id); // o quadro da vitrine é o que vai para a parede
+    Parede.escolhe(o.id); // o quadro da vitrine é o que vai para a parede
     prepara(atual); setTimeout(() => { if (vivo) { prepara(atual + 1); prepara(atual - 1); } }, 700);
   });
   const v = criarVitrine(S, { modo: 'fusao', borrao: false });
@@ -128,7 +128,7 @@ function monta(lista) {
   }
   /* voo: 0 na vitrine, 1 na parede. Enquanto voa, a tela 3D fica presa na janela e a página passa por baixo */
   const tela = r.domElement, secao = $('#parede'), M = new T.Matrix4(), R = new T.Matrix4(), EU = new T.Euler(); let rola = scrollY, voo = 0, antes = 0, pousouEm = 0;
-  const viaja = i => !parado && innerHeight >= 560 && !secao.hidden && pecas[i].g && naParede(lista[i]);
+  const viaja = i => !parado && innerHeight >= 560 && !secao.hidden && pecas[i].g;
   function mede5(agora) {
     const dt = Math.min(.05, (agora - antes) / 1000 || .016); antes = agora; rola = Math.abs(scrollY - rola) < .4 ? scrollY : rola + (scrollY - rola) * (1 - Math.exp(-dt * 11));
     const a = viaja(atual) ? Parede.pouso() : null; if (!a || a.id !== lista[atual].id) { voo = 0; pousouEm = 0; S.classList.remove('voa', 'pousou'); Parede.esvazia(false); return null; }

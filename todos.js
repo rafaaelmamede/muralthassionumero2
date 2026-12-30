@@ -27,7 +27,7 @@ window.Todos = (() => {
     const W = grade.clientWidth; if (!W || !pecas.length) return;
     const cel = W < 640, base = cel ? W * .43 : entre(W * .205, 190, 390), vao = cel ? 26 : entre(W * .055, 44, 110), minimo = cel ? 112 : 150;
     pecas.forEach(p => {
-      const n = p.o.telas.length, r = razao(p.fotos[0]) || (p.o.alt && p.o.larg ? p.o.larg / p.o.alt : .8), alt = p.o.alt || 90, junta = n > 1 ? .06 : 0, R = r * n + junta * (n - 1);
+      const n = p.o.telas.length, r = razao(p.fotos[0]) || (p.o.alt && p.o.larg ? p.o.larg / p.o.alt : .8), alt = alturaDe(p.o), junta = n > 1 ? .06 : 0, R = r * n + junta * (n - 1);
       const lado = base * Math.pow(alt * Math.sqrt(R) / 100, .6); let h = lado / Math.sqrt(R), w = h * R; if (w > W) { h *= W / w; w = W; }
       p.w = w; p.h = h; p.l = Math.max(w, minimo);
       p.foto.style.cssText = `width:${w}px;height:${h}px;gap:${h * junta}px;--e:${Math.min(w, h)}px`; p.b.style.width = p.l + 'px';
